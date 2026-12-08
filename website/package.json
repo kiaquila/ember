@@ -9,7 +9,8 @@
   "type": "module",
   "overrides": {
     "sharp": "0.35.5",
-    "undici": "7.30.1"
+    "undici": "7.30.1",
+    "ws": "8.23.0"
   },
   "scripts": {
     "build": "node scripts/build.mjs",
@@ -22,6 +23,6 @@
     "stage:preview": "WRANGLER_WRITE_LOGS=false WRANGLER_LOG_PATH=.wrangler/wrangler.log wrangler versions upload"
   },
   "devDependencies": {
-    "wrangler": "4.166.0"
+    "wrangler": "4.169.1"
   }
 }
