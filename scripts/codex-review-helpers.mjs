@@ -856,7 +856,15 @@ export function latestCodexNativeReviewResult(reviews = [], reviewComments = [],
 // Closed native presentation is the clock/approval boundary. Unknown prose is
 // pending evidence; its meaning is never inferred from English or Markdown.
 const NATIVE_RECEIPT_CLOSINGS = new Set(["", ":+1:", ":rocket:", ":tada:", "Already looking forward to the next diff.", "Another round soon, please!", "Bravo.", "Breezy!", "Can't wait for the next one!", "Chef's kiss.", "Delightful!", "Hooray!", "Keep it up!", "Keep them coming!", "More of your lovely PRs please.", "Nice work!", "Swish!", "What shall we delve into next?", "You're on a roll.", "🚀", "🎉", "👍", "Chef’s kiss.", "You’re on a roll.", "Great work!", "Great job!", "Well done!", "Looks good!", "Looking good!", "You're on fire!", "You’re on fire!", "You rock!", "Keep up the good work!", "Happy merging!", "All good!", "Ship it!"]);
-const NATIVE_HELP_TEXTS = new Set(["[Your team has set up Codex to review pull requests in this repo](https://chatgpt.com/codex/cloud/settings/general). Reviews are triggered when you - Open a pull request for review - Mark a draft as ready - Comment \"@codex review\". If Codex has suggestions, it will comment; otherwise it will react with 👍. Codex can also answer questions or update the PR. Try commenting \"@codex address that feedback\".", "[Your team has set up Codex to review pull requests in this repo](https://chatgpt.com/codex/cloud/settings/general). Reviews are triggered when you - Open a pull request for review - Mark a draft as ready - Comment \"@codex review\" or \"@codex security review\". Codex reacts with 👀 while any review is running, comments if it has suggestions, and reacts with 👍 once all reviews finish with no findings."]);
+const NATIVE_HELP_INTRO = "[Your team has set up Codex to review pull requests in this repo](https://chatgpt.com/codex/cloud/settings/general). " +
+  "Reviews are triggered when you - Open a pull request for review - Mark a draft as ready - Comment ";
+const NATIVE_RECEIPT_HELP = NATIVE_HELP_INTRO + '"@codex review". If Codex has suggestions, it will comment; otherwise it will react with 👍.';
+const NATIVE_HELP_TEXTS = new Set([
+  NATIVE_RECEIPT_HELP,
+  NATIVE_RECEIPT_HELP + ' Codex can also answer questions or update the PR. Try commenting "@codex address that feedback".',
+  NATIVE_HELP_INTRO + '"@codex review" or "@codex security review". ' +
+    "Codex reacts with 👀 while any review is running, comments if it has suggestions, and reacts with 👍 once all reviews finish with no findings."
+]);
 function withoutNativeHelp(body) {
   const source = String(body || "").trim();
   const index = source.indexOf("<details>");

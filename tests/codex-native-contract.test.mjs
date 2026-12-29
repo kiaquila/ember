@@ -18,6 +18,23 @@ test("all 19 observed native receipts retain exact author, head, body and reques
     assert.equal(isAcceptableCodexSummaryComment({ ...comment, user: { login: "fake-codex[bot]" } }, row.head, requestedAt, 1), false);
   }
 });
+test("native receipts accept the exact shorter help footer", () => {
+  const requestedAt = "2026-10-23T11:59:00Z";
+  const receivedAt = "2026-10-23T12:00:00Z";
+  for (const closing of ["Can't wait for the next one!", "Keep them coming!"]) {
+    const row = corpus.cleanReplies.find(reply => reply.closing === closing);
+    const body = "<!-- codex-review-receipt:v1 -->\n\n" + row.body.replace(
+      /\n+Codex can also answer questions or update the PR\. Try commenting "@codex address that feedback"\.\s*(?=<\/details>)/,
+      "\n\n"
+    );
+    const comment = { id: 20, user, body, created_at: receivedAt, updated_at: receivedAt };
+    const run = receipt => evaluateCodexReviewEvidence(evidence([receipt], row.head, requestedAt));
+    assert.equal(run(comment), "pass", closing);
+    assert.equal(run({ ...comment, body: body.replace("</details>", "A P1 finding remains open.\n</details>") }), "pending");
+    assert.equal(run({ ...comment, body: body.replace(row.head.slice(0, 10), "f".repeat(10)) }), "pending");
+    assert.equal(run({ ...comment, user: { login: "fake-codex[bot]" } }), "pending");
+  }
+});
 test("completed null lifecycle requires its bounded immutable independent receipt", () => {
   for (const pair of corpus.lifecyclePairs) {
     const completed = Date.parse(pair.lifecycle.body.match(/datetime="([^"]+)"/)[1]);
